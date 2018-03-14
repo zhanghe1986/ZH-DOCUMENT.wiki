@@ -1,0 +1,11 @@
+Database: Postgresql
+1. 查询postgreSQL默认的隔离级别:
+default_transaction_isolation
+
+2. 检查当前隔离级别:
+transaction_isolation
+
+3.修改隔离级别:
+begin
+set transaction isolation level serializable
+show transaction_isolation
