@@ -6,6 +6,9 @@ default_transaction_isolation
 transaction_isolation
 
 3.修改隔离级别:
-begin
-set transaction isolation level serializable
-show transaction_isolation
+设置默认数据库事物隔离级别
+begin;
+set default_transaction_isolation='read uncommitted'
+设置当前数据库事物隔离级别
+begin;
+set transaction_isolation='read uncommitted'
