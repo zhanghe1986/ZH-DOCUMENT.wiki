@@ -24,7 +24,7 @@ https://www.apache.org/dyn/closer.cgi/zookeeper/
 1. D:\usr\local\Kafka\zookeeper-1\tmp\zookeeper\data(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
    cmd输入:echo 1 > myid   （第一服务器标识：1；第二服务器标识：2；依次标识）
 2. D:\usr\local\Kafka\zookeeper-1\bin
-   a. 配置zkEnv.cmd文件(jdk配置)：
+   a. 配置zkEnv.cmd文件(jdk配置)(部分版本不需要修改这个文件)：
       set JAVA_HOME=C:\Program Files\Java\jdk1.7.0_75
 
       if not defined JAVA_HOME (
