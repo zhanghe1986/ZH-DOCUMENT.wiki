@@ -24,3 +24,6 @@ http://kafka.apache.org/downloads
            kafka-topics.bat --create --zookeeper 19.0.0.2:2181 --replication-factor 2 --partitions 3 --topic my-replicated-topic
            kafka-topics.bat --describe --zookeeper 19.0.0.2:2181 --topic my-replicated-topic
            kafka-console-consumer.bat --zookeeper 19.0.0.2:2181 --from-beginning --topic my-replicated-topic
+
+四、参考文献
+https://blog.csdn.net/u013132051/article/details/68925935
