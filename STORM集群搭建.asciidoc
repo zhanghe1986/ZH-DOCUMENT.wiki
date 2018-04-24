@@ -43,6 +43,6 @@ https://github.com/apache/storm/releases?after=v0.9.5
            storm supervisor &
            storm ui &
 
-四、参考文献：
+四、参考文献
 http://www.cnblogs.com/javacj/category/936615.html
 http://ifeve.com/storm-setting-up-a-storm-cluster/
