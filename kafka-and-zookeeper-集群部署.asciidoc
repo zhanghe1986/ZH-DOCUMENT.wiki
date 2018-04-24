@@ -1,5 +1,0 @@
-https://blog.csdn.net/u013132051/article/details/68925935
-
-
-Set JMX_PORT=19091
-kafka-server-start.bat 具体的地址\config\server.properties
