@@ -1,1 +1,48 @@
+建立三台服务器Storm集群
+一般情况下有几个zookeeper节点就安装几个storm
+
+一、 下载Storm（建议选择0.9.3版本压缩文件）
+http://storm.apache.org/downloads.html
+https://github.com/apache/storm/releases?after=v0.9.5
+
+二、 解压Storm压缩文件，并进行配置
+1. D:\usr\local\Kafka\apache-storm-1\conf
+   a. storm.yaml配置
+      storm.zookeeper.servers:
+         - "19.0.0.2"
+   #     - "server2"
+   # 
+      storm.zookeeper.port: 2181
+      nimbus.host: "19.0.0.2"
+      ui.port: 9091
+      supervisor.slots.ports:
+         - 9701
+         - 9702
+         - 9703
+         - 9704
+         - 9705
+
+      storm.local.dir: "D:/usr/local/Kafka/apache-storm-1/data"
+
+      storm.messaging.transport: "backtype.storm.messaging.netty.Context"
+      storm.messaging.netty.server_worker_threads: 1
+      storm.messaging.netty.client_worker_threads: 1
+      storm.messaging.netty.buffer_size: 5242880
+      storm.messaging.netty.max_retries: 100
+      storm.messaging.netty.max_wait_ms: 1000
+      storm.messaging.netty.min_wait_ms: 100
+2. D:\usr\local\Kafka\apache-storm-2\bin
+   a. 配置storm-config.cmd文件
+   if not defined JAVA_HOME (
+      set JAVA_HOME=c:\apps\java\openjdk7
+   )
+   set JAVA_HOME=D:\Java\jdk1.6.0_45
+三、 开启服务（先启动nimbus所在服务器， 再启动supervisor所在服务器）
+1. D:\usr\local\Kafka\apache-storm-2\bin
+   cmd输入:storm nimbus &
+           storm supervisor &
+           storm ui &
+
+四、参考文献：
 http://www.cnblogs.com/javacj/category/936615.html
+http://ifeve.com/storm-setting-up-a-storm-cluster/
