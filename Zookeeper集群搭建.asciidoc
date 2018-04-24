@@ -8,17 +8,20 @@ https://www.apache.org/dyn/closer.cgi/zookeeper/
    zoo_sample.cfg名称改成zoo.cfg
 2. 配置zoo.cfg文件
    clientPort=2181  （每个服务器的端口都不一样）
-   dataDir=D:/usr/local/Kafka/zookeeper-1/tmp/zookeeper
+   dataDir=D:/usr/local/Kafka/zookeeper-1/tmp/zookeeper/data
+   dataLogDir=D:/usr/local/Kafka/zookeeper-1/tmp/zookeeper/logs
    syncLimit=5
    initLimit=10
    tickTime=2000
+   autopurge.snapRetainCount=3 
+   autopurge.purgeInterval=1 
    #同一台服务器配置Zookeeper集群, 所以端口不能一样（不同服务器，则ip不同，端口相同）
    server.1=19.0.0.2:28881:38881
    server.2=19.0.0.2:28882:38882
    server.3=19.0.0.2:28883:38883
 
 三、 配置其他
-1. D:\usr\local\Kafka\zookeeper-1\tmp\zookeeper(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
+1. D:\usr\local\Kafka\zookeeper-1\tmp\zookeeper\data(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
    cmd输入:echo 1 > myid   （第一服务器标识：1；第二服务器标识：2；依次标识）
 2. D:\usr\local\Kafka\zookeeper-1\bin
    a. 配置zkEnv.cmd文件(jdk配置)：
