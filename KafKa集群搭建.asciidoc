@@ -10,31 +10,17 @@ http://kafka.apache.org/downloads
       broker.id=1 (第一服务器标识：1；第二服务器标识：2；依次标识)
       port=9092 (每台服务器的端口都不同)
       log.dirs=/tmp/kafka-2/kafka-logs
-      zookeeper.connect=10.33.47.217:2181,10.33.47.217:2185,10.33.47.217:2186
+      zookeeper.connect=19.0.0.2:2181,19.0.0.2:2185,19.0.0.2:2186
       zookeeper.connection.timeout.ms=6000
 2. D:\usr\local\Kafka\kafka-1\bin\windows下.bat文件全部复制到D:\usr\local\Kafka\kafka-1\bin下
+3. 配置kafka-server-start.bat文件
+   set COMMAND=%JAVA% %KAFKA_HEAP_OPTS% %KAFKA_JVM_PERFORMANCE_OPTS% %KAFKA_JMX_OPTS% %KAFKA_LOG4J_OPTS% -cp "%CLASSPATH%" %KAFKA_OPTS% %*
 
-三、 配置其他
-1. D:\usr\local\Kafka\zookeeper-1\tmp\zookeeper(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
-   cmd输入:echo 1 > myid   （第一服务器标识：1；第二服务器标识：2；依次标识）
-2. D:\usr\local\Kafka\zookeeper-1\bin
-   a. 配置zkEnv.cmd文件(jdk配置)：
-      set JAVA_HOME=C:\Program Files\Java\jdk1.7.0_75
-
-      if not defined JAVA_HOME (
-         echo Error: JAVA_HOME is not set.
-         goto :eof
-      )
-   b. 配置zkServer.cmd文件(zoo.cfg配置):
-      call "%~dp0zkEnv.cmd"
-
-      set ZOOMAIN=org.apache.zookeeper.server.quorum.QuorumPeerMain
-      set ZOOCFG=..\conf\zoo.cfg
-
-      echo on
-
-四、 运行zkServer.cmd文件, 启动Zookeeper
-
-五、 注意点：
-1. Zookeeper的安装目录(解压目录)是绝对不能包含汉字
-2. cmd执行jps查看服务，QuorumPeerMain就是Zookeeper服务主类
+三、 开启服务
+1. D:\usr\local\Kafka\kafka-1\bin下
+   cmd输入:Set JMX_PORT=19091(每个服务数字不能一样)
+           kafka-server-start.bat ..\config\server.properties
+           kafka-run-class.bat  kafka.admin.TopicCommand  %*
+           kafka-topics.bat --create --zookeeper 19.0.0.2:2181 --replication-factor 2 --partitions 3 --topic my-replicated-topic
+           kafka-topics.bat --describe --zookeeper 19.0.0.2:2181 --topic my-replicated-topic
+           kafka-console-consumer.bat --zookeeper 19.0.0.2:2181 --from-beginning --topic my-replicated-topic
