@@ -12,17 +12,18 @@ http://kafka.apache.org/downloads
       log.dirs=/tmp/kafka-2/kafka-logs
       zookeeper.connect=19.0.0.2:2181,19.0.0.2:2185,19.0.0.2:2186
       zookeeper.connection.timeout.ms=6000
-2. D:\usr\local\Kafka\kafka-1\bin\windows下.bat文件全部复制到D:\usr\local\Kafka\kafka-1\bin下
-3. 配置kafka-server-start.bat文件
+2. 配置kafka-run-class.bat文件
    set COMMAND=%JAVA% %KAFKA_HEAP_OPTS% %KAFKA_JVM_PERFORMANCE_OPTS% %KAFKA_JMX_OPTS% %KAFKA_LOG4J_OPTS% -cp "%CLASSPATH%" %KAFKA_OPTS% %*
 
 三、 开启服务
-1. D:\usr\local\Kafka\kafka-1\bin下
+1. D:\usr\local\Kafka\kafka-1\bin\windows下
    cmd输入:Set JMX_PORT=19091(每个服务数字不能一样)
-           kafka-server-start.bat ..\config\server.properties
+           kafka-server-start.bat ..\..\config\server.properties
+
            kafka-run-class.bat  kafka.admin.TopicCommand  %*
            kafka-topics.bat --create --zookeeper 19.0.0.2:2181 --replication-factor 2 --partitions 3 --topic my-replicated-topic
            kafka-topics.bat --describe --zookeeper 19.0.0.2:2181 --topic my-replicated-topic
+           kafka-console-producer.bat --broker-list 192.168.1.130:9093 --topic my-replicated-topic
            kafka-console-consumer.bat --zookeeper 19.0.0.2:2181 --from-beginning --topic my-replicated-topic
 
 四、参考文献
