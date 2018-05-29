@@ -13,6 +13,7 @@ PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
 HADOOP_HOME=/opt/modules/hadoop/hadoop-2.8.4
 PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export JAVA_HOME JRE_HOME HADOOP_HOME CLASS_PATH PATH
+配置生效命令：source /etc/profile
 
 
 Hadoop配置
@@ -108,7 +109,10 @@ hadoop-daemon.sh --hostnames 10.0.2.15 start secondaryNameNode
 yarn-daemon.sh --hostnames 10.0.2.15 start resourcemanager
 yarn-daemon.sh --hostnames 10.0.2.15 start nodemanager
 
-九、web验证hadoop搭建成功，如下：
+九、hadoop搭建成功验证，如下：
+输入：jps
+显示：jps   NodeManager   SecondaryNameNode   ResourceManager   DataNode   NameNode
+web验证
 http://10.0.2.15:50070
 http://10.0.2.15:8088
 
