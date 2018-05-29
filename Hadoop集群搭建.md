@@ -8,3 +8,7 @@ hadoop-daemon.sh --hostnames 10.0.2.15 start nameNode
 hadoop-daemon.sh --hostnames 10.0.2.15 start secondaryNameNode
 yarn-daemon.sh --hostnames 10.0.2.15 start resourcemanager
 yarn-daemon.sh --hostnames 10.0.2.15 start nodemanager
+
+web验证hadoop搭建成功，如下：
+http://10.0.2.15:50070
+http://10.0.2.15:8088
