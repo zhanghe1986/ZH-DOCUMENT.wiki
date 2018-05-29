@@ -1,3 +1,21 @@
+前提：
+一、从oracle下载jdk-7u80-linux-x64.tar.gz
+   从网址（http://mirrors.hust.edu.cn/apache/hadoop/common/）下载hadoop
+
+二、安装jdk及环境变量配置，如下
+1. 解压jdk于/usr/local/java目录下（tar -zxvf jdk-7u80-linux-x64.tar.gz -C /usr/local/java）
+2. 配置环境变量：vi /etc/profile
+补充内容如下：
+JAVA_HOME=/usr/local/java/jdk1.7.0_80
+JRE_HOME=/usr/local/java/jdk1.7.0_80/jre
+CLASS_PATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
+PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
+HADOOP_HOME=/opt/modules/hadoop/hadoop-2.8.4
+PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
+export JAVA_HOME JRE_HOME HADOOP_HOME CLASS_PATH PATH
+
+
+Hadoop配置
 一、创建几个文件夹，如下：
 mkdir /opt/modules/hadoop/data/hdfs/nn
 mkdir /opt/modules/hadoop/data/hdfs/dn
