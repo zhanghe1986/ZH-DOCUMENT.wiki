@@ -126,4 +126,4 @@ http://10.0.2.15:8088
 6. HDFS展示文件内容：hadoop fs -cat /tmp/output/part-r-00000
 
 十一、运行jar包命令，如下：
-在bin目录下输入：yarn jar share/hadoop/mapreduce/FirstMavenProject-0.0.1-SNAPSHOT.jar com.dahe.FirstMavenProject.Q1SumDeptSalary /tmp/department /tmp/employee /tmp/output
+在bin父亲目录下输入：yarn jar share/hadoop/mapreduce/FirstMavenProject-0.0.1-SNAPSHOT.jar com.dahe.FirstMavenProject.Q1SumDeptSalary /tmp/department /tmp/employee /tmp/output
