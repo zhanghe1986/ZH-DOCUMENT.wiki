@@ -15,6 +15,25 @@ PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export JAVA_HOME JRE_HOME HADOOP_HOME CLASS_PATH PATH
 配置生效命令：source /etc/profile
 
+三、配置SSH，实现节点间的无密码登录
+1. 安装ssh
+sudo apt-get install openssh-server
+2. 已有ssh或者安装成功了的输入命令
+ps -e | grep ssh
+3. 验证SSH是否成功安装输入
+ssh localhost
+4. 生成密钥Pair
+ssh-keygen -t rsa  (输入之后一直选择enter即可。生成的秘钥位于 ~/.ssh文件夹下。可用cd 命令进入查看)
+5. 在master上，导入authorized_keys
+cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+6. 远程无密码登录(把master上的authorized_keys拷贝到其他主机的相应目录下)
+#进入master的.ssh目录,执行复制操作
+scp authorized_keys hadoop@node1:~/.ssh/
+scp authorized_keys hadoop@node2:~/.ssh/
+7. 修改各台主机上authorized_keys文件的权限(所有机器上，均执行命令：)
+chmod 600 .ssh/authorized_keys
+8. 完成之后，在master上执行下面操作，检查免密码登录是否成功(node1为例)
+ssh node1
 
 Hadoop配置
 一、创建几个文件夹，如下：
