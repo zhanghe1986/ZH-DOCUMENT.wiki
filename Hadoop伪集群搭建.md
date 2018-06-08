@@ -35,6 +35,12 @@ chmod 600 .ssh/authorized_keys
 8. 完成之后，在master上执行下面操作，检查免密码登录是否成功(node1为例)
 ssh node1
 
+四、关闭防火墙
+1. 关闭防火墙
+service iptables stop
+2. 关闭防火墙的开机自启，下次开机，防火墙不再启动
+chkconfig  iptables off
+
 Hadoop配置
 一、创建几个文件夹，如下：
 mkdir /opt/modules/hadoop/data/hdfs/nn
