@@ -213,15 +213,11 @@ HOSTNAME=master
    <!-- 指定ResourceManager的地址-->
    <property>
       <name>yarn.resourcemanager.hostname</name>
-      <value>10.0.2.15</value>
+      <value>node2</value>
    </property>
    <!-- 指定reducer获取数据的方式-->
    <property>
       <name>yarn.nodemanager.aux-services</name>
       <value>mapreduce_shuffle</value>
-   </property>
-   <property>
-      <name>yarn.nodemanager.local-dirs</name>
-      <value>file:/opt/modules/hadoop/data/yarn/nm</value>
    </property>
 </configuration>
