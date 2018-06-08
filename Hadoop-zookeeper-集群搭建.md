@@ -45,8 +45,41 @@ HOSTNAME=master
   JRE_HOME=/opt/module/jdk/jdk1.7.0_80/jre
   CLASS_PATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
   PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
-  HADOOP_HOME=/opt/modules/hadoop/hadoop-2.8.4
-  PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
-  export JAVA_HOME JRE_HOME HADOOP_HOME CLASS_PATH PATH
+  export JAVA_HOME JRE_HOME CLASS_PATH PATH
   配置生效命令：source /etc/profile
 
+
+### 配置zookeeper集群并运行
+1. 下载zookeeper（建议选择3.4.5版本压缩文件）https://www.apache.org/dyn/closer.cgi/zookeeper/
+
+2. 配置zookeeper集群
+* 三台服务器分别下载并解压zookeeper
+* vi /etc/profile 添加配置如下
+  ZOOKEEPER_HOME=/opt/module/zookeeper/zookeeper-3.4.5
+  PATH=$PATH:$ZOOKEEPER_HOME/bin
+  export JAVA_HOME JRE_HOME ZOOKEEPER_HOME CLASS_PATH PATH
+  > source /etc/profile
+* zookeeper-3.4.5/conf目录下zoo_sample.cfg名称改成zoo.cfg
+* 配置zoo.cfg文件
+  clientPort=2181  （每个服务器的端口都不一样）
+  dataDir=/opt/module/zookeeper/zookeeper-3.4.5/tmp/zookeeper/data
+  dataLogDir=/opt/module/zookeeper/zookeeper-3.4.5/tmp/zookeeper/logs
+  syncLimit=5
+  initLimit=10
+  tickTime=2000
+  autopurge.snapRetainCount=3 
+  autopurge.purgeInterval=1
+  server.1=192.168.245.128:28881:38881
+  server.2=192.168.245.129:28881:38881
+  server.3=192.168.245.130:28881:38881
+* zookeeper-3.4.5\tmp\zookeeper\data(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
+  > echo 1 > myid   （第一服务器标识：1；第二服务器标识：2；依次标识）
+
+3. zookeeper-3.4.5\bin目录下启动zookeeper
+  > ./zkServer.sh start
+
+4. 注意点：
+* Zookeeper的安装目录(解压目录)是绝对不能包含汉字
+* cmd执行jps查看服务，QuorumPeerMain就是zookeeper服务主类
+
+### 配置hadoop集群
