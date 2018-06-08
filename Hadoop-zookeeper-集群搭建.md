@@ -61,7 +61,7 @@ HOSTNAME=master
   > source /etc/profile
 * zookeeper-3.4.5/conf目录下zoo_sample.cfg名称改成zoo.cfg
 * 配置zoo.cfg文件
-  clientPort=2181  （每个服务器的端口都不一样）
+  clientPort=2181
   dataDir=/opt/module/zookeeper/zookeeper-3.4.5/tmp/zookeeper/data
   dataLogDir=/opt/module/zookeeper/zookeeper-3.4.5/tmp/zookeeper/logs
   syncLimit=5
@@ -89,3 +89,139 @@ HOSTNAME=master
 * cmd执行jps查看服务，QuorumPeerMain就是zookeeper服务主类
 
 ### 配置hadoop集群
+1. 网址（http://mirrors.hust.edu.cn/apache/hadoop/common/）下载hadoop(建议2.8.4)
+
+2. 配置hadoop集群
+* 三台服务器分别下载并解压hadoop
+* vi /etc/profile 添加配置如下
+  HADOOP_HOME=/opt/module/hadoop/hadoop-2.8.4
+  PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
+  export JAVA_HOME JRE_HOME ZOOKEEPER_HOME HADOOP_HOME CLASS_PATH PATH
+  > source /etc/profile
+* 创建几个文件夹，如下：
+  mkdir /opt/modules/hadoop/data/hdfs/nn
+  mkdir /opt/modules/hadoop/data/hdfs/dn
+  mkdir /opt/modules/hadoop/data/hdfs/snn
+  mkdir /opt/modules/hadoop/data/yarn/nm
+
+  cp mapred-site.xml.template mapred-site.xml
+* 配置hadoop-env.sh、mapred-env.sh、yarn-env.sh文件，分别添加JAVA_HOME参数，如下：
+  export JAVA_HOME=/usr/local/java/jdk1.7.0_80
+
+* 配置core-site.xml，如下：
+<configuration>
+   <!-- 指定hdfs的nameservice为ns -->
+   <property>
+      <name>fs.defaultFS</name>
+      <value>hdfs://ns</value>   
+   </property>
+   <!--指定hadoop数据临时存放目录--> 
+   <property> 
+      <name>hadoop.tmp.dir</name> 
+      <value>/opt/module/hadoop/data/tmp</value> 
+   </property> 
+   <property> 
+      <name>io.file.buffer.size</name> 
+      <value>4096</value> 
+   </property> 
+   <!--指定zookeeper地址--> 
+   <property> 
+      <name>ha.zookeeper.quorum</name> 
+      <value>master:2181,node1:2181,node2:2181</value> 
+   </property> 
+</configuration>
+
+* 配置hdfs-site.xml，如下：
+<configuration>
+   <!--指定hdfs的nameservice为ns，需要和core-site.xml中的保持一致 -->      
+    <property>      
+        <name>dfs.nameservices</name>      
+        <value>ns</value>      
+    </property>    
+    <!-- ns下面有两个NameNode，分别是nn1，nn2 -->  
+    <property>  
+       <name>dfs.ha.namenodes.ns</name>  
+       <value>nn1</value>  
+    </property>  
+    <!-- nn1的RPC通信地址 -->  
+    <property>  
+       <name>dfs.namenode.rpc-address.ns.nn1</name>  
+       <value>master:9000</value>  
+    </property>  
+    <!-- nn1的http通信地址 -->  
+    <property>  
+        <name>dfs.namenode.http-address.ns.nn1</name>  
+        <value>master:50070</value>  
+    </property>   
+    <!-- 指定NameNode的元数据在JournalNode上的存放位置 -->  
+    <property>  
+         <name>dfs.namenode.shared.edits.dir</name>  
+         <value>qjournal://master:8485;node1:8485;node2:8485/ns</value>  
+    </property>  
+    <!-- 指定JournalNode在本地磁盘存放数据的位置 -->  
+    <property>  
+          <name>dfs.journalnode.edits.dir</name>  
+          <value>/opt/module/hadoop/data/journal</value>  
+    </property>  
+    <!-- 开启NameNode故障时自动切换 -->  
+    <property>  
+          <name>dfs.ha.automatic-failover.enabled</name>  
+          <value>true</value>  
+    </property>  
+    <!-- 配置失败自动切换实现方式 -->  
+    <property>  
+            <name>dfs.client.failover.proxy.provider.ns</name>  
+            <value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value>  
+    </property>  
+    <!-- 配置隔离机制 -->  
+    <property>  
+             <name>dfs.ha.fencing.methods</name>  
+             <value>sshfence</value>  
+    </property>  
+    <!-- 使用隔离机制时需要ssh免登陆 -->  
+    <property>  
+            <name>dfs.ha.fencing.ssh.private-key-files</name>  
+            <value>/root/.ssh/id_rsa</value>  
+    </property>  
+                                
+    <property>      
+        <name>dfs.namenode.name.dir</name>      
+        <value>file:/opt/module/hadoop/data/hdfs/name</value>      
+    </property>      
+      
+    <property>      
+        <name>dfs.datanode.data.dir</name>      
+        <value>file:/opt/module/hadoop/data/hdfs/data</value>      
+    </property>      
+      
+    <property>      
+       <name>dfs.replication</name>      
+       <value>2</value>      
+    </property>   
+</configuration>
+
+* 配置mapred-site.xml，如下：
+<configuration>
+   <property>
+      <name>mapreduce.framework.name</name>
+      <value>yarn</value>
+   </property>
+</configuration>
+
+* 配置yarn-site.xml，如下：
+<configuration>
+   <!-- 指定ResourceManager的地址-->
+   <property>
+      <name>yarn.resourcemanager.hostname</name>
+      <value>10.0.2.15</value>
+   </property>
+   <!-- 指定reducer获取数据的方式-->
+   <property>
+      <name>yarn.nodemanager.aux-services</name>
+      <value>mapreduce_shuffle</value>
+   </property>
+   <property>
+      <name>yarn.nodemanager.local-dirs</name>
+      <value>file:/opt/modules/hadoop/data/yarn/nm</value>
+   </property>
+</configuration>
