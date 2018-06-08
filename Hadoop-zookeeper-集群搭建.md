@@ -78,7 +78,10 @@ HOSTNAME=master
 3. zookeeper-3.4.5\bin目录下启动zookeeper
   > ./zkServer.sh start
 
-4. 注意点：
+4. 分别查看三个节点的状态，可以看到一个leader和两个follower，说明zookeeper安装成功（zookeeper-3.4.5\bin目录下）
+  > ./zkServer.sh status
+
+5. 注意点：
 * Zookeeper的安装目录(解压目录)是绝对不能包含汉字
 * cmd执行jps查看服务，QuorumPeerMain就是zookeeper服务主类
 
