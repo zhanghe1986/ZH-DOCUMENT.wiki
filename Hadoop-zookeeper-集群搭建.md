@@ -12,3 +12,28 @@ HOSTNAME=master
 192.168.245.128   master
 192.168.245.129   node1
 192.168.245.130   node2
+
+3. 关闭防火墙
+> service iptables stop
+
+4. SSH安装配置
+* 首先测试ssh是否安装
+> rpm -qa | grep ssh
+* 若返回的结果中包括SSH client和SSH server ,则不需要再安装
+* 如果未安装，则安装
+> sudo yum install openssh-clients
+> sudo yum install openssh-server
+* 如果已经安装，则直接进行如下操作
+* 测试ssh是否可用，则输入
+> ssh localhost
+> exit
+* 设置免密码登陆：
+> cd ~/.ssh
+> ssh-keygen -t rsa   # 通过ssh-keygen命令来生成密钥对在.ssh目录下（会有提示，回车即可）。
+                      # 此命令执行后，会在~/.ssh目录下生成私钥id_rsa 和公钥id_rsa.pub
+> cat id_rsa.pub >> authorized_keys   # 将id_rsa.pub中的公钥信息保存到authorized_keys中.
+> chmod 600 ./authorized_keys     # 修改文件授权.
+* cd .. 退回上一级后，再输入：
+> ssh localhost   #便可以免密码登陆
+
+5. 
