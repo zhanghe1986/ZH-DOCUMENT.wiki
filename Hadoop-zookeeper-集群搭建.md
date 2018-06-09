@@ -217,3 +217,13 @@ HOSTNAME=master
       <value>mapreduce_shuffle</value>
    </property>
 </configuration>
+* namenode节点格式化HDFS命令，如下：
+在bin目录下输入：> hdfs namenode -format
+* 启动DataNode、NameNode、SecondaryNameNode、ResourceManager和NodeManager命令，如下：
+进入sbin目录下输入：
+hadoop-daemon.sh --hostnames 10.0.2.15 start datanode
+hadoop-daemon.sh --hostnames 10.0.2.15 start namenode
+hadoop-daemon.sh --hostnames 10.0.2.15 start secondarynamenode
+yarn-daemon.sh --hostnames 10.0.2.15 start resourcemanager
+yarn-daemon.sh --hostnames 10.0.2.15 start nodemanager
+hadoop-daemon.sh start journalnode
