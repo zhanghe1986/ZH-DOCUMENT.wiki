@@ -107,7 +107,6 @@ HOSTNAME=master
   cp mapred-site.xml.template mapred-site.xml
 * 配置hadoop-env.sh、mapred-env.sh、yarn-env.sh文件，分别添加JAVA_HOME参数，如下：
   export JAVA_HOME=/usr/local/java/jdk1.7.0_80
-
 * 配置core-site.xml，如下：
 <configuration>
    <!-- 指定hdfs的nameservice为ns -->
@@ -130,7 +129,6 @@ HOSTNAME=master
       <value>master:2181,node1:2181,node2:2181</value> 
    </property> 
 </configuration>
-
 * 配置hdfs-site.xml，如下：
 <configuration>
    <!--指定hdfs的nameservice为ns，需要和core-site.xml中的保持一致 -->      
@@ -199,7 +197,6 @@ HOSTNAME=master
        <value>2</value>      
     </property>   
 </configuration>
-
 * 配置mapred-site.xml，如下：
 <configuration>
    <property>
@@ -207,7 +204,6 @@ HOSTNAME=master
       <value>yarn</value>
    </property>
 </configuration>
-
 * 配置yarn-site.xml，如下：
 <configuration>
    <!-- 指定ResourceManager的地址-->
