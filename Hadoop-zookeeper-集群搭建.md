@@ -75,18 +75,18 @@ HOSTNAME=master
 * zookeeper-3.4.5\tmp\zookeeper\data(没有这个路径就自己新建)下创建myid文件(dataDir路径下)
   > echo 1 > myid   （第一服务器标识：1；第二服务器标识：2；依次标识）
 
-3. zookeeper-3.4.5\bin目录下启动zookeeper
+3. 运行zookeeper
+* zookeeper-3.4.5\bin目录下启动zookeeper
   > ./zkServer.sh start
-
-4. 分别查看三个节点的状态，可以看到一个leader和两个follower，说明zookeeper安装成功（zookeeper-3.4.5\bin目录下）
+* 分别查看三个节点的状态，可以看到一个leader和两个follower，说明zookeeper安装成功（zookeeper-3.4.5\bin目录下）
   > ./zkServer.sh status
-
-5. 分别停止三个节点上的zookeeper（zookeeper-3.4.5\bin目录下）
+* 分别停止三个节点上的zookeeper（zookeeper-3.4.5\bin目录下）
   > ./zkServer.sh stop
 
 6. 注意点：
 * Zookeeper的安装目录(解压目录)是绝对不能包含汉字
 * cmd执行jps查看服务，QuorumPeerMain就是zookeeper服务主类
+
 
 ### 配置hadoop集群
 1. 网址（http://mirrors.hust.edu.cn/apache/hadoop/common/）下载hadoop(建议2.8.4)
@@ -99,104 +99,117 @@ HOSTNAME=master
   export JAVA_HOME JRE_HOME ZOOKEEPER_HOME HADOOP_HOME CLASS_PATH PATH
   > source /etc/profile
 * 创建几个文件夹，如下：
-  mkdir /opt/modules/hadoop/data/hdfs/nn
-  mkdir /opt/modules/hadoop/data/hdfs/dn
-  mkdir /opt/modules/hadoop/data/hdfs/snn
-  mkdir /opt/modules/hadoop/data/yarn/nm
-
+  mkdir /opt/modules/hadoop/data/hdfs/data
+  mkdir /opt/modules/hadoop/data/hdfs/name
+  mkdir /opt/modules/hadoop/data/journal
+  mkdir /opt/modules/hadoop/data/tmp
   cp mapred-site.xml.template mapred-site.xml
 * 配置hadoop-env.sh、mapred-env.sh、yarn-env.sh文件，分别添加JAVA_HOME参数，如下：
   export JAVA_HOME=/usr/local/java/jdk1.7.0_80
 * 配置core-site.xml，如下：
-<configuration>
-   <!-- 指定hdfs的nameservice为ns -->
-   <property>
-      <name>fs.defaultFS</name>
-      <value>hdfs://ns</value>   
-   </property>
-   <!--指定hadoop数据临时存放目录--> 
-   <property> 
-      <name>hadoop.tmp.dir</name> 
-      <value>/opt/module/hadoop/data/tmp</value> 
-   </property> 
-   <property> 
-      <name>io.file.buffer.size</name> 
-      <value>4096</value> 
-   </property> 
-   <!--指定zookeeper地址--> 
-   <property> 
-      <name>ha.zookeeper.quorum</name> 
-      <value>master:2181,node1:2181,node2:2181</value> 
-   </property> 
-</configuration>
+  <configuration>
+        <!-- 指定hdfs的nameservice为hadoop-cluster -->
+	<property>
+		<name>fs.defaultFS</name>
+		<value>hdfs://hadoop-cluster</value>
+	</property>
+        <!--指定hadoop数据临时存放目录--> 
+	<property>
+		<name>hadoop.tmp.dir</name>
+		<value>/opt/module/hadoop/data/tmp</value>
+	</property>
+	<property>
+		<name>io.file.buffer.size</name>
+		<value>4096</value>
+	</property>
+        <!--指定zookeeper地址--> 
+	<property>
+		<name>ha.zookeeper.quorum</name>
+		<value>master:2181,node1:2181,node2:2181</value>
+	</property>
+  </configuration>
 * 配置hdfs-site.xml，如下：
-<configuration>
-   <!--指定hdfs的nameservice为ns，需要和core-site.xml中的保持一致 -->      
-    <property>      
-        <name>dfs.nameservices</name>      
-        <value>ns</value>      
-    </property>    
-    <!-- ns下面有两个NameNode，分别是nn1，nn2 -->  
-    <property>  
-       <name>dfs.ha.namenodes.ns</name>  
-       <value>nn1</value>  
-    </property>  
-    <!-- nn1的RPC通信地址 -->  
-    <property>  
-       <name>dfs.namenode.rpc-address.ns.nn1</name>  
-       <value>master:9000</value>  
-    </property>  
-    <!-- nn1的http通信地址 -->  
-    <property>  
-        <name>dfs.namenode.http-address.ns.nn1</name>  
-        <value>master:50070</value>  
-    </property>   
-    <!-- 指定NameNode的元数据在JournalNode上的存放位置 -->  
-    <property>  
-         <name>dfs.namenode.shared.edits.dir</name>  
-         <value>qjournal://master:8485;node1:8485;node2:8485/ns</value>  
-    </property>  
-    <!-- 指定JournalNode在本地磁盘存放数据的位置 -->  
-    <property>  
-          <name>dfs.journalnode.edits.dir</name>  
-          <value>/opt/module/hadoop/data/journal</value>  
-    </property>  
-    <!-- 开启NameNode故障时自动切换 -->  
-    <property>  
-          <name>dfs.ha.automatic-failover.enabled</name>  
-          <value>true</value>  
-    </property>  
-    <!-- 配置失败自动切换实现方式 -->  
-    <property>  
-            <name>dfs.client.failover.proxy.provider.ns</name>  
-            <value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value>  
-    </property>  
-    <!-- 配置隔离机制 -->  
-    <property>  
-             <name>dfs.ha.fencing.methods</name>  
-             <value>sshfence</value>  
-    </property>  
-    <!-- 使用隔离机制时需要ssh免登陆 -->  
-    <property>  
-            <name>dfs.ha.fencing.ssh.private-key-files</name>  
-            <value>/root/.ssh/id_rsa</value>  
-    </property>  
-                                
-    <property>      
-        <name>dfs.namenode.name.dir</name>      
-        <value>file:/opt/module/hadoop/data/hdfs/name</value>      
-    </property>      
-      
-    <property>      
-        <name>dfs.datanode.data.dir</name>      
-        <value>file:/opt/module/hadoop/data/hdfs/data</value>      
-    </property>      
-      
-    <property>      
-       <name>dfs.replication</name>      
-       <value>2</value>      
-    </property>   
-</configuration>
+  <configuration>
+        <!--指定hdfs的nameservice为ns，需要和core-site.xml中的保持一致 -->      
+	<property>
+		<name>dfs.replication</name>
+		<value>3</value>
+	</property>
+	<property>
+		<name>dfs.nameservices</name>
+		<value>hadoop-cluster</value>
+	</property>
+        <property>
+		<name>dfs.ha.nameservice.hadoop-cluster</name>
+		<value>master,node1,node2</value>
+	</property>
+	<!-- hadoop-cluster下面有两个NameNode，分别是master,node1 -->  
+	<property>
+  		<name>dfs.ha.namenodes.hadoop-cluster</name>
+  		<value>master,node1</value>
+	</property>
+
+        <!-- 开启NameNode故障时自动切换 -->  
+	<property>
+		<name>dfs.ha.automatic-failover.enabled.hadoop-cluster</name>
+		<value>true</value>
+	</property>
+
+        <!-- master的RPC通信地址 -->  
+	<property>
+		<name>dfs.namenode.rpc-address.hadoop-cluster.master</name>
+		<value>master:9000</value>
+	</property>
+        <!-- master的http通信地址 -->  
+	<property>
+		<name>dfs.namenode.http-address.hadoop-cluster.master</name>
+		<value>master:50070</value>
+	</property>
+        <!-- node1的RPC通信地址 -->  
+	<property>
+		<name>dfs.namenode.rpc-address.hadoop-cluster.node1</name>
+		<value>node1:9000</value>
+	</property>
+        <!-- node1的http通信地址 -->  
+	<property>
+		<name>dfs.namenode.http-address.hadoop-cluster.node1</name>
+		<value>node1:50070</value>
+	</property>
+        
+        <!-- 指定NameNode的元数据在JournalNode上的存放位置 -->  
+	<property>
+		<name>dfs.namenode.shared.edits.dir</name>
+		<value>qjournal://master:8485;node1:8485;node2:8485/hadoop-cluster</value>
+	</property>
+        <!-- 指定JournalNode在本地磁盘存放数据的位置 -->  
+	<property>
+		<name>dfs.journalnode.edits.dir</name>
+		<value>/opt/module/hadoop/data/journal</value>
+	</property>
+        <!-- 配置隔离机制 -->  
+	<property>
+		<name>dfs.ha.fencing.methods</name>
+		<value>sshfence</value>
+	</property>
+        <!-- 使用隔离机制时需要ssh免登陆 -->
+	<property>
+		<name>dfs.ha.fencing.ssh.private-key-files</name>
+		<value>/root/.ssh/id_rsa</value>
+	</property>
+        <!-- 配置失败自动切换实现方式 -->  
+	<property>
+		<name>dfs.client.failover.proxy.provider.hadoop-cluster</name>
+		<value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value>
+	</property>
+	<property>
+		<name>dfs.datanode.name.dir</name>
+		<value>file:/opt/module/hadoop/data/hdfs/name</value>
+	</property>
+	<property>
+		<name>dfs.datanode.data.dir</name>
+		<value>file:/opt/module/hadoop/data/hdfs/data</value>
+	</property>
+  </configuration>
 * 配置mapred-site.xml，如下：
 <configuration>
    <property>
@@ -217,13 +230,42 @@ HOSTNAME=master
       <value>mapreduce_shuffle</value>
    </property>
 </configuration>
-* namenode节点格式化HDFS命令，如下：
+* 只在master（这个配置应该是考虑到namenode在master上）上格式化zkfc：
+在bin目录下输入> hdfs zkfc -formatZK
+* 只在master（这个配置应该是考虑到namenode在master上）上格式化HDFS：
 在bin目录下输入：> hdfs namenode -format
 * 启动DataNode、NameNode、SecondaryNameNode、ResourceManager和NodeManager命令，如下：
 进入sbin目录下输入：
-hadoop-daemon.sh --hostnames 10.0.2.15 start datanode
-hadoop-daemon.sh --hostnames 10.0.2.15 start namenode
-hadoop-daemon.sh --hostnames 10.0.2.15 start secondarynamenode
-yarn-daemon.sh --hostnames 10.0.2.15 start resourcemanager
-yarn-daemon.sh --hostnames 10.0.2.15 start nodemanager
+hadoop-daemon.sh --hostnames master start datanode
+hadoop-daemon.sh --hostnames master start namenode
+hadoop-daemon.sh --hostnames master start secondarynamenode
+yarn-daemon.sh --hostnames master start resourcemanager
+yarn-daemon.sh --hostnames master start nodemanager
 hadoop-daemon.sh start journalnode
+* 数据同步（应该是考虑到master以外的namenode节点执行）
+在bin目录下输入：> hdfs namenode -bootstrapStandby
+* 只在master上启动zkfc
+> hadoop-daemons.sh start zkfc
+* hadoop搭建成功验证，如下：
+> jps
+master节点显示如下：
+QuorumPeerMain、DFSZKFailoverController、DataNode、NodeManager、NameNode、JournalNode、Jps
+node1节点显示如下：
+QuorumPeerMain、Jps、DataNode、NodeManager、JournalNode、NameNode、DFSZKFailoverController
+node2节点显示如下：
+QuorumPeerMain、Jps、NodeManager、DataNode、ResourceManager、JournalNode
+web验证
+http://master:50070
+http://node2:8088   (哪个节点运行yarn，就用哪个节点打开网页)
+
+3. 在hadoop上运行并处理数据
+* HDFS存放待处理文件，文件上传HDFS命令，如下：
+在bin目录下输入：
+HDFS上创建tmp文件夹：> hadoop fs -mkdir hdfs://master:9000/tmp
+HDFS上创建tmp文件夹：> hadoop fs -mkdir hdfs://master:9000/tmp/output
+上传本地文件至HDFS(word.txt)：> hadoop fs -put /opt/modules/hadoop/input/word hdfs://master:9000/tmp
+HDFS展示目录：> hadoop fs -ls /tmp
+HDFS展示目录：> hadoop fs -get /tmp
+HDFS展示文件内容：> hadoop fs -cat /tmp/output/part-r-00000
+* 运行jar包命令，如下：
+在bin父亲目录下输入：> yarn jar share/hadoop/mapreduce/FirstMavenProject-0.0.1-SNAPSHOT.jar com.dahe.FirstMavenProject.Q1SumDeptSalary /tmp/department /tmp/employee /tmp/output
